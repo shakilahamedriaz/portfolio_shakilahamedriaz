@@ -1,902 +1,940 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="src/output.css">
-    <title>Portfolio - Shakil Ahamed Riaz</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.12.0/cdn.min.js" defer></script>
+    <title>Shakil Ahamed Riaz | Junior AI/ML Engineer</title>
+    <meta name="description"
+        content="Portfolio of Shakil Ahamed Riaz, an AI/ML Engineer specialized in LLMs, NLP, and Data Science.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#006A4E', // Original subtle deep green
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Custom CSS for scroll -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-gray-50 text-gray-800 font-sans">
-    <!-- Header Section with Sticky Navigation -->
-    <header class="fixed w-full z-50">
-        <nav x-data="{ open: false }" class="backdrop-blur-md bg-white/80 shadow-lg">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between h-16">
-                    <div class="flex items-center">
-                        <a href="#" class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                            Shakil<span class="font-light">/Software Engineer</span>
-                        </a>
-                    </div>
-                    
-                    <!-- Desktop Navigation -->
-                    <div class="hidden md:flex items-center space-x-8">
-                        <a href="#about" class="text-gray-700 hover:text-indigo-600 transition duration-300 ease-in-out font-medium">About</a>
-                        <a href="#skills" class="text-gray-700 hover:text-indigo-600 transition duration-300 ease-in-out font-medium">Skills</a>
-                        <a href="#projects" class="text-gray-700 hover:text-indigo-600 transition duration-300 ease-in-out font-medium">Projects</a>
-                        <a href="#testimonials" class="text-gray-700 hover:text-indigo-600 transition duration-300 ease-in-out font-medium">Testimonials</a>
-                        <a href="#contact" class="text-gray-700 hover:text-indigo-600 transition duration-300 ease-in-out font-medium">Contact</a>
-                        <a href="#" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-full font-medium hover:from-indigo-700 hover:to-purple-700 transition duration-300 ease-in-out">Resume</a>
-                    </div>
-                    
-                    <!-- Mobile Navigation Button -->
-                    <div class="md:hidden flex items-center">
-                        <button @click="open = !open" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
-                            <svg class="h-6 w-6" x-show="!open" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                            <svg class="h-6 w-6" x-show="open" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Mobile Navigation Menu -->
-            <div x-show="open" class="md:hidden bg-white shadow-lg">
-                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                    <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">About</a>
-                    <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Skills</a>
-                    <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Projects</a>
-                    <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Testimonials</a>
-                    <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Contact</a>
-                    <a href="#" class="block px-3 py-2 rounded-md text-base font-medium bg-gradient-to-r from-indigo-600 to-purple-600 text-white">Resume</a>
-                </div>
-            </div>
-        </nav>
-    </header>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-100 selection:text-brand-900">
 
-    <!-- Main Content Section -->
-    <main>
-        <!-- Hero Section with Particles Effect -->
-        <section id="hero" class="relative bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 pt-32 pb-20 overflow-hidden">
-            <!-- Animated Gradient Circles -->
-            <div class="absolute inset-0 overflow-hidden">
-                <div class="absolute -top-20 -left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-                <div class="absolute top-10 right-10 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-                <div class="absolute -bottom-20 left-1/2 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
-            </div>
-            
-            <div class="relative z-10 max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
-                <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
-                    <h2 class="text-white text-xl md:text-2xl font-light mb-3">Hi there, I'm</h2>
-                    <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">
-                        Shakil Ahamed <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">Riaz</span>
-                    </h1>
-                    <p class="text-xl md:text-2xl text-indigo-200 mb-8">Software Engineer & Competitive Programmer</p>
-                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
-                        <a href="#projects" class="px-8 py-3 bg-white text-indigo-800 rounded-full font-medium shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-1">
-                            View My Work
-                        </a>
-                        <a href="#contact" class="px-8 py-3 bg-transparent border-2 border-white text-white rounded-full font-medium hover:bg-white/10 transition duration-300 ease-in-out transform hover:-translate-y-1">
-                            Get in Touch
-                        </a>
-                    </div>
-                    <div class="mt-8 flex space-x-6 justify-center md:justify-start">
-                        <a href="https://github.com/shakilahamedriaz" target="_blank" rel="noopener noreferrer" class="text-indigo-200 hover:text-white transition-colors duration-300">
-                            <i class="fab fa-github text-2xl"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/shakilahamedriaz/" target="_blank" rel="noopener noreferrer" class="text-indigo-200 hover:text-white transition-colors duration-300">
-                            <i class="fab fa-linkedin text-2xl"></i>
-                        </a>
-                        <a href="https://x.com/ShakilAhamedria" target="_blank" rel="noopener noreferrer" class="text-indigo-200 hover:text-white transition-colors duration-300">
-                            <i class="fab fa-twitter text-2xl"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="relative">
-                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 absolute animate-pulse"></div>
-                        <img 
-                            class="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover border-4 border-white shadow-2xl relative z-10" 
-                            src="/img/profile.shakilahamedriaz.png" 
-                            alt="Shakil Ahamed Riaz"
-                        >
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm py-4">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center relative">
+            <a href="#home"
+                class="text-2xl font-bold tracking-tighter text-gray-900 border-b-2 border-brand-900 pb-1">SAR.</a>
 
-        <!-- About Section -->
-        <section id="about" class="py-20 px-6">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent inline-block ">About Me</h2>
-                    <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto"></div>
+            <!-- Desktop Link Structure (unchanged but adding transition classes) -->
+            <ul class="nav-links hidden md:flex flex-row items-center space-x-8 text-sm font-medium text-gray-600">
+                <li><a href="#home" class="hover:text-brand-900 transition-colors">Home</a></li>
+                <li><a href="#experience" class="hover:text-brand-900 transition-colors">Experience</a></li>
+                <li><a href="#skills" class="hover:text-brand-900 transition-colors">Skills</a></li>
+                <li><a href="#projects" class="hover:text-brand-900 transition-colors">Projects</a></li>
+                <li><a href="#research" class="hover:text-brand-900 transition-colors">Research</a></li>
+                <li><a href="#education" class="hover:text-brand-900 transition-colors">Education</a></li>
+                <li><a href="#certifications" class="hover:text-brand-900 transition-colors">Certifications</a></li>
+                <li><a href="#contact" class="hover:text-brand-900 transition-colors">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Toggle -->
+            <div
+                class="menu-toggle md:hidden text-gray-800 text-2xl cursor-pointer hover:text-brand-900 transition-colors z-50">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Wrapper -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md shadow-xl border-t border-gray-100 overflow-hidden transition-all duration-300">
+            <ul class="flex flex-col p-8 space-y-6 text-lg font-medium text-gray-700">
+                <li><a href="#home" class="mobile-link block">Home</a></li>
+                <li><a href="#experience" class="mobile-link block">Experience</a></li>
+                <li><a href="#skills" class="mobile-link block">Skills</a></li>
+                <li><a href="#projects" class="mobile-link block">Projects</a></li>
+                <li><a href="#research" class="mobile-link block">Research</a></li>
+                <li><a href="#education" class="mobile-link block">Education</a></li>
+                <li><a href="#certifications" class="mobile-link block">Certifications</a></li>
+                <li><a href="#contact" class="mobile-link block">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden bg-gradient-to-b from-gray-50 to-white section-reveal">
+        <!-- Subtle background decoration -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-brand-50 rounded-full blur-3xl opacity-60 z-0">
+        </div>
+        <div class="absolute bottom-10 left-10 w-72 h-72 bg-emerald-50 rounded-full blur-3xl opacity-50 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid md:grid-cols-2 gap-12 items-center z-10 relative">
+
+            <!-- Text Content -->
+            <div class="order-2 md:order-1 text-center md:text-left mt-8 md:mt-0">
+                <span
+                    class="inline-block py-1.5 px-4 rounded-full bg-brand-50 text-brand-900 text-sm font-semibold tracking-wide mb-6 border border-brand-100">Hello,
+                    I'm</span>
+                <h1
+                    class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 mb-4 tracking-tight leading-tight">
+                    Shakil Ahamed <span class="text-brand-900">Riaz</span>
+                </h1>
+                <h2 class="text-xl md:text-2xl font-medium text-gray-500 mb-6">Junior AI/ML Engineer</h2>
+
+                <p class="text-gray-600 text-lg sm:text-xl max-w-xl mx-auto md:mx-0 mb-10 leading-relaxed font-light">
+                    Proactive software engineer focused on bridging the gap between advanced research and scalable
+                    production systems.
+                    Expert in developing practical AI applications to solve complex, real-world challenges.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 mb-10">
+                    <a href="#projects"
+                        class="px-8 py-3.5 bg-brand-900 text-white font-medium rounded-xl hover:bg-brand-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                        View My Work
+                    </a>
+                    <a href="assets/Shakil_Ahamed_Riaz_Resume.pdf" target="_blank"
+                        class="px-8 py-3.5 bg-white text-gray-800 border-2 border-gray-100 font-medium rounded-xl hover:bg-gray-50 hover:border-gray-200 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                        <span>Download Resume</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
                 </div>
-                
-                <div class="flex flex-col md:flex-row items-center">
-                    <div class="md:w-1/2 mb-10 md:mb-0">
-                        <div class="relative">
-                            <div class="absolute -inset-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg blur opacity-25"></div>
-                            <div class="relative overflow-hidden rounded-lg">
-                                <img src="/img/shakilahamedriaz-img.jpeg" alt="About Me" class="w-full rounded-lg shadow-2xl transform transition duration-500 hover:scale-105">
+
+                <div class="flex items-center justify-center md:justify-start gap-6 text-gray-400">
+                    <a href="https://linkedin.com/in/shakilahamedriaz" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-brand-900 hover:-translate-y-1 transition-transform text-2xl"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/shakilahamedriaz" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-gray-900 hover:-translate-y-1 transition-transform text-2xl"
+                        aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:info.shakilahamedriaz@gmail.com"
+                        class="hover:text-red-500 hover:-translate-y-1 transition-transform text-2xl"
+                        aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="order-1 md:order-2 flex justify-center md:justify-end relative">
+                <div
+                    class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full p-2 bg-white shadow-2xl z-10 mx-auto">
+                    <img src="assets/profile.png" alt="Shakil Ahamed Riaz"
+                        class="w-full h-full object-cover rounded-full border border-gray-100">
+
+                    <!-- Floating Badge -->
+                    <div class="absolute -right-2 -bottom-2 md:-right-6 md:bottom-2 bg-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-gray-50 animate-float"
+                        style="animation-duration: 3s;">
+                        <div class="bg-brand-50 p-2 rounded-full text-brand-900"><i class="fas fa-brain"></i></div>
+                        <span class="font-semibold text-gray-800 text-sm">AI/ML</span>
+                    </div>
+                </div>
+                <!-- Subtle backdrop circle -->
+                <div
+                    class="absolute inset-0 bg-brand-50 w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full scale-110 -z-10 ml-auto mr-auto md:mr-0 opacity-40">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-white section-reveal">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center md:text-left mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Work <span
+                        class="text-brand-900">Experience</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto md:mx-0 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-brand-100 pl-8 space-y-12 ml-4 md:ml-0">
+                <!-- Experience 1 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] mt-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-white shadow group-hover:bg-brand-600 transition-colors">
+                    </div>
+                    <div
+                        class="bg-gray-50 rounded-2xl p-6 sm:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Junior AI/ML Engineer</h3>
+                                <h4 class="text-brand-700 font-medium">Codixel</h4>
+                            </div>
+                            <div
+                                class="text-sm font-semibold text-gray-500 bg-white px-4 py-1.5 rounded-full shadow-sm border border-gray-100 mt-3 sm:mt-0 w-max">
+                                5 Oct 2025 – Present
+                            </div>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 flex items-center gap-2"><i
+                                class="fas fa-map-marker-alt text-brand-500"></i> Dhaka, Bangladesh</p>
+                        <ul class="text-gray-600 space-y-2 list-none">
+                            <li
+                                class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-brand-400 before:rounded-full">
+                                Developing AI/ML applications using LLMs for real-world problems.</li>
+                            <li
+                                class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-brand-400 before:rounded-full">
+                                Building and optimizing machine learning models for production.</li>
+                            <li
+                                class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-brand-400 before:rounded-full">
+                                Collaborating effectively within development teams to deliver scalable solutions.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] mt-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-white shadow group-hover:bg-brand-600 transition-colors">
+                    </div>
+                    <div
+                        class="bg-gray-50 rounded-2xl p-6 sm:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Research Assistant</h3>
+                                <h4 class="text-brand-700 font-medium">Data Science Lab, Daffodil International
+                                    University</h4>
+                            </div>
+                            <div
+                                class="text-sm font-semibold text-gray-500 bg-white px-4 py-1.5 rounded-full shadow-sm border border-gray-100 mt-3 sm:mt-0 w-max">
+                                1 Feb 2025 – 30 Sep 2025
+                            </div>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 flex items-center gap-2"><i
+                                class="fas fa-map-marker-alt text-brand-500"></i> Dhaka, Bangladesh</p>
+                        <ul class="text-gray-600 space-y-2 list-none">
+                            <li
+                                class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-brand-400 before:rounded-full">
+                                Conducted ML, generative AI, and LLM research for multiple projects.</li>
+                            <li
+                                class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-brand-400 before:rounded-full">
+                                Executed experiments, modeling, and comprehensive result analysis.</li>
+                            <li
+                                class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-brand-400 before:rounded-full">
+                                Mentored 30+ students on research tools and methodologies.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-gray-50 section-reveal">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Technical <span
+                        class="text-brand-900">Skills</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- AI/ML & Generative AI -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 text-xl">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">AI/ML & GenAI</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full hover:bg-gray-200 transition-colors">LLMs</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full hover:bg-gray-200 transition-colors">NLP</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full hover:bg-gray-200 transition-colors">RAG</span>
+                        <span
+                            class="px-3 py-1 bg-brand-50 text-brand-700 border border-brand-100 text-sm font-semibold rounded-full hover:bg-brand-100 transition-colors">Prompt
+                            Eng. (Microsoft)</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full hover:bg-gray-200 transition-colors">GenAI
+                            Arch</span>
+                    </div>
+                </div>
+
+                <!-- Programming Languages -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 text-xl">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Programming</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1 text-sm font-semibold text-gray-700"><span>Python
+                                    (Advanced)</span><span class="text-brand-600">95%</span></div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-brand-500 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1 text-sm font-semibold text-gray-700"><span>C/C++
+                                    (Competitive)</span><span class="text-blue-600">90%</span></div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1 text-sm font-semibold text-gray-700"><span>JavaScript
+                                    (ES6+)</span><span class="text-yellow-600">85%</span></div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1 text-sm font-semibold text-gray-700"><span>Java
+                                    (OOP)</span><span class="text-indigo-500">80%</span></div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-indigo-500 h-2 rounded-full" style="width: 80%"></div>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="md:w-1/2 md:pl-16">
-                        <!-- <h3 class="text-2xl font-bold mb-2 text-gray-800">Who I Am</h3> -->
-                        <p class="text-gray-600 leading-relaxed mb-2 text-justify ">
-                            <span class="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 inline-block text-transparent bg-clip-text">I'm</span> a software engineering student with dual passions for competitive programming and full-stack development. I approach complex problems with analytical thinking, translating algorithmic challenges into efficient, creative solutions.
-                        </p>
-                        <p class="text-gray-600 leading-relaxed mb-2 text-justify">
-                            My technical foundation combines strong data structures and algorithms expertise with hands-on experience building scalable web applications. Since starting my journey at university, I've remained committed to writing clean, maintainable code that creates genuine impact.
-                        </p>
-                        <p class="text-gray-600 leading-relaxed mb-6 text-justify">
-                            I love combining deep computer science knowledge with practical coding skills to build technology that actually helps people.
-                        </p>
-                        
-                        <!--updated -->
-                        <div class="grid grid-cols-2 gap-4 mt-6">
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Solved 1000+ problems</span>
+                </div>
+
+                <!-- Frameworks & Libraries -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600 text-xl">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Frameworks</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">FastAPI</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">Django &
+                            DRF</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">LangChain</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">React.js</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">NumPy</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">Pandas</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">Scikit-learn</span>
+                    </div>
+                </div>
+
+                <!-- Databases & Cloud DevOps -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600 text-xl">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Cloud & Data</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">PostgreSQL /
+                            MySQL</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">Vector
+                            DBs</span>
+                        <span
+                            class="px-3 py-1 bg-orange-50 text-orange-700 border border-orange-100 text-sm font-semibold rounded-full hover:bg-orange-100">AWS</span>
+                        <span
+                            class="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 text-sm font-semibold rounded-full hover:bg-blue-100">GCP</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">Docker</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">Git/GitHub</span>
+                    </div>
+                </div>
+
+                <!-- Research & Problem Solving -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100 md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600 text-xl">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Problem Solving</h3>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="border-l-4 border-gray-200 hover:border-brand-300 transition-colors pl-4 block">
+                            <h4 class="font-bold text-gray-800">1000+ Problems Solved</h4>
+                            <p class="text-sm text-gray-500 mt-1">Data structures, algorithms, and math.</p>
+                        </div>
+                        <div class="border-l-4 border-brand-200 hover:border-brand-500 transition-colors pl-4 block">
+                            <h4 class="font-bold text-gray-800">Top 1% Beecrowd</h4>
+                            <p class="text-sm text-gray-500 mt-1">LeetCode (150+), Codeforces (200+)</p>
+                        </div>
+                        <div class="border-l-4 border-blue-200 hover:border-blue-400 transition-colors pl-4 block">
+                            <h4 class="font-bold text-gray-800">Research Skills</h4>
+                            <p class="text-sm text-gray-500 mt-1">Scientific Writing, Data Pre-processing, Feature
+                                Engineering</p>
+                        </div>
+                        <div class="border-l-4 border-yellow-200 hover:border-yellow-400 transition-colors pl-4 block">
+                            <h4 class="font-bold text-gray-800">ICPC Participant</h4>
+                            <p class="text-sm text-gray-500 mt-1">International Collegiate Programming Contest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white section-reveal">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Featured <span
+                        class="text-brand-900">Projects</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div
+                    class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-gray-100 flex flex-col h-full group">
+                    <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2">Application</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-900 transition-colors">
+                        GreenCart</h3>
+                    <p class="text-gray-600 mb-6 flex-grow leading-relaxed">
+                        Full-stack e-commerce platform integrating AI and sustainability to help users make low-carbon
+                        lifestyle choices through real-time tracking.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">AI</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Full-Stack</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Sustainability</span>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://github.com/shakilahamedriaz/E-Commerce-Application" target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 transition-all shadow-sm">
+                            <i class="fab fa-github"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div
+                    class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-gray-100 flex flex-col h-full group">
+                    <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2">Application</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-900 transition-colors">
+                        AIpply</h3>
+                    <p class="text-gray-600 mb-6 flex-grow leading-relaxed">
+                        Django-based career platform with an AI-powered mock interview system providing real-time
+                        feedback and voice interaction.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Django</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">LLM</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Speech-to-Text</span>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://github.com/shakilahamedriaz/AiDriven-JobPortal" target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 transition-all shadow-sm">
+                            <i class="fab fa-github"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div
+                    class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-gray-100 flex flex-col h-full group">
+                    <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2">Application</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-900 transition-colors">
+                        BrainHive</h3>
+                    <p class="text-gray-600 mb-6 flex-grow leading-relaxed">
+                        Community-driven hub combining backend engineering with AI to deliver an intelligent knowledge
+                        sharing platform.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Backend</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">AI</span>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://github.com/shakilahamedriaz/BrainHive-0.2" target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 transition-all shadow-sm">
+                            <i class="fab fa-github"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div
+                    class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-gray-100 flex flex-col h-full group">
+                    <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2">Hardware/Robotics</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-900 transition-colors">
+                        FlameGuard</h3>
+                    <p class="text-gray-600 mb-6 flex-grow leading-relaxed">
+                        Fire Fighting Robot integrating sensors and embedded programming to autonomously detect
+                        obstacles and locate fire sources.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Robotics</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Sensors</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-600 shadow-sm">Embedded</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="py-24 bg-gray-50 section-reveal">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Research <span
+                        class="text-brand-900">Publications</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Research Paper 1 -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-500 group-hover:w-2 transition-all"></div>
+                    <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2 pl-3">Research
+                        Publication</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 pl-3">Protecting User Privacy in Mental Health NLP
+                        through Contextual LLMs</h3>
+                    <p class="text-gray-600 mb-6 flex-grow pl-3 leading-relaxed">
+                        Investigated privacy-aware modeling strategies for mental health NLP using contextual LLMs,
+                        addressing data sensitivity and ethical AI deployment.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8 pl-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">NLP</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">LLM</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">Privacy</span>
+                    </div>
+                    <div class="mt-auto pl-3">
+                        <a href="#"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-50 text-brand-700 border border-brand-100 rounded-lg text-sm font-bold hover:bg-brand-600 hover:text-white transition-all shadow-sm">
+                            <i class="fas fa-file-alt"></i> View Paper
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Research Paper 2 -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-500 group-hover:w-2 transition-all"></div>
+                    <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2 pl-3">Research
+                        Publication</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 pl-3">An Interpretable ML Framework for Predicting
+                        Structural Heart Disease</h3>
+                    <p class="text-gray-600 mb-6 flex-grow pl-3 leading-relaxed">
+                        Developed an interpretable machine learning framework for predicting structural heart disease
+                        from ECG using LLM-Powered Insights.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8 pl-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">ML</span>
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">Healthcare</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">LLM</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-600">ECG</span>
+                    </div>
+                    <div class="mt-auto pl-3">
+                        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875405" target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-50 text-brand-700 border border-brand-100 rounded-lg text-sm font-bold hover:bg-brand-600 hover:text-white transition-all shadow-sm">
+                            <i class="fas fa-file-alt"></i> View Paper
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 bg-white section-reveal">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center md:text-left mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Academic <span
+                        class="text-brand-900">Background</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto md:mx-0 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-brand-100 pl-8 space-y-12 ml-4 md:ml-0">
+                <!-- Education 1 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] mt-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-white shadow group-hover:bg-brand-600 transition-colors">
+                    </div>
+                    <div
+                        class="bg-gray-50 rounded-2xl p-6 sm:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">B.Sc. Software Engineering</h3>
+                                <h4 class="text-brand-700 font-medium">Daffodil International University</h4>
                             </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Data Structures</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Full-Stack Web Aapplication</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">5+ Projects Completed</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Ai & LLM</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Software Architecture</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Algorithms</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                                <span class="text-gray-700">Adaptability</span>
+                            <div
+                                class="text-sm font-semibold text-gray-500 bg-white px-4 py-1.5 rounded-full shadow-sm border border-gray-100 mt-3 sm:mt-0 w-max">
+                                2022 - 2025
                             </div>
                         </div>
-                        <!--updated-->
-                        
-                        <div class="mt-8">
-                            <a href="demoCv.txt" target="_blank" class=" inline-flex items-center px-5 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg shadow-md hover:from-indigo-700 hover:to-purple-700 transition duration-300 ease-in-out transform hover:-translate-y-1">
-                                <span>Download CV</span>
-                                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                                </svg>
+                        <p class="text-gray-500 text-sm mb-4 flex items-center gap-2 font-medium"><i
+                                class="fas fa-graduation-cap text-brand-500"></i> CGPA: 3.46 (145 Credits)</p>
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 text-sm text-gray-600 shadow-sm">
+                            <span class="font-bold text-gray-800">Thesis:</span> Hybrid ML and Generative AI Approach
+                            for Carbon Footprint Forecasting
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education 2 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] mt-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-white shadow group-hover:bg-brand-600 transition-colors">
+                    </div>
+                    <div
+                        class="bg-gray-50 rounded-2xl p-6 sm:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Higher Secondary Certificate (HSC)</h3>
+                                <h4 class="text-brand-700 font-medium">Uttara High School & College</h4>
+                            </div>
+                            <div
+                                class="text-sm font-semibold text-gray-500 bg-white px-4 py-1.5 rounded-full shadow-sm border border-gray-100 mt-3 sm:mt-0 w-max">
+                                2018 - 2020
+                            </div>
+                        </div>
+                        <p class="text-gray-500 text-sm flex items-center gap-2 font-medium"><i
+                                class="fas fa-graduation-cap text-brand-500"></i> Science Group | GPA: 5.00 / 5.00</p>
+                    </div>
+                </div>
+
+                <!-- Education 3 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] mt-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-white shadow group-hover:bg-brand-600 transition-colors">
+                    </div>
+                    <div
+                        class="bg-gray-50 rounded-2xl p-6 sm:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Secondary School Certificate (SSC)</h3>
+                                <h4 class="text-brand-700 font-medium">Kawraid K. N. High School</h4>
+                            </div>
+                            <div
+                                class="text-sm font-semibold text-gray-500 bg-white px-4 py-1.5 rounded-full shadow-sm border border-gray-100 mt-3 sm:mt-0 w-max">
+                                2016 - 2018
+                            </div>
+                        </div>
+                        <p class="text-gray-500 text-sm flex items-center gap-2 font-medium"><i
+                                class="fas fa-graduation-cap text-brand-500"></i> Science Group | GPA: 4.78 / 5.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-24 bg-gray-50 section-reveal">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Global <span
+                        class="text-brand-900">Certifications</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cert 1 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">Aug
+                            2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Generative AI Architecture & Application Development</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">Coursera</p>
+                    <a href="https://www.coursera.org/account/accomplishments/verify/SM0D37LCIKSQ" target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full text-center px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-check-circle text-brand-500 mr-2"></i> Verify Credential
+                    </a>
+                </div>
+
+                <!-- Cert 2 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-xl">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">Aug
+                            2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">AWS Academy ML for Natural Language</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">Amazon Web Services</p>
+                    <a href="https://www.credly.com/badges/fe550c41-05b6-4319-b19d-33b8775bea63/public_url"
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full text-center px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-check-circle text-brand-500 mr-2"></i> Verify Credential
+                    </a>
+                </div>
+
+                <!-- Cert 3 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-xl">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">Jul
+                            2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">AWS Academy ML Foundations</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">Amazon Web Services</p>
+                    <a href="https://www.credly.com/badges/bf95711f-c8d0-4d94-ab86-f2512451ae4e/print" target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full text-center px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-check-circle text-brand-500 mr-2"></i> Verify Credential
+                    </a>
+                </div>
+
+                <!-- Cert 4 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">Jun
+                            2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">AI+ Prompt Engineer Level 1™</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">Microsoft</p>
+                    <div
+                        class="w-full text-center px-4 py-2 bg-gray-50 text-gray-400 border border-gray-200 rounded-lg text-sm font-medium cursor-not-allowed">
+                        <i class="fas fa-certificate mr-2"></i> Credential Issued
+                    </div>
+                </div>
+
+                <!-- Cert 5 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-gray-800 text-white flex items-center justify-center text-xl">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">ICPC - International Collegiate Programming Contest</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">ICPC</p>
+                    <a href="https://icpc.global/ICPCID/YJQPNNLHR1WI" target="_blank" rel="noopener noreferrer"
+                        class="w-full text-center px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-check-circle text-brand-500 mr-2"></i> Verify Credential
+                    </a>
+                </div>
+
+                <!-- Cert 6 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">May
+                            2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Master Git and Github - Beginner to Expert</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">Udemy</p>
+                    <a href="https://www.udemy.com/certificate/UC-5d8d1fce-ab23-425e-a466-53c58cb1cfa7/" target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full text-center px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-check-circle text-brand-500 mr-2"></i> Verify Credential
+                    </a>
+                </div>
+
+                <!-- Cert 7 -->
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full md:col-span-2 lg:col-span-1">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-gray-500 bg-gray-50 px-3 py-1 rounded-full border border-gray-100">2025</span>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Full Stack Web Development with Python, Django & React</h3>
+                    <p class="text-sm font-medium text-brand-700 mb-6 flex-grow">Ostad</p>
+                    <div class="flex gap-2">
+                        <a href="https://ostad.app/share/certificate/c36133-shakil-ahamed-riaz" target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex-1 text-center px-2 sm:px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-check-circle text-brand-500 mr-1.5"></i> React
+                        </a>
+                        <a href="https://ostad.app/share/certificate/c36134-shakil-ahamed-riaz" target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex-1 text-center px-2 sm:px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-check-circle text-brand-500 mr-1.5"></i> Python
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white section-reveal">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Get In <span
+                        class="text-brand-900">Touch</span></h2>
+                <div class="w-16 h-1.5 bg-brand-500 mt-4 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-gray-50 rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-5 gap-12">
+
+                    <div class="md:col-span-2">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Let's talk about everything!</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            Feel free to reach out for collaborations, consulting, or just a friendly chat about AI and
+                            technology.
+                        </p>
+
+                        <div class="space-y-6">
+                            <a href="mailto:info.shakilahamedriaz@gmail.com" class="flex items-center gap-4 group">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-brand-600 group-hover:bg-brand-50 group-hover:border-brand-200 transition-all shadow-sm">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-500">Email</p>
+                                    <p class="text-gray-800 font-medium group-hover:text-brand-700 transition-colors">
+                                        info.shakilahamedriaz@gmail.com</p>
+                                </div>
+                            </a>
+
+                            <a href="tel:+8801770457712" class="flex items-center gap-4 group">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-brand-600 group-hover:bg-brand-50 group-hover:border-brand-200 transition-all shadow-sm">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-500">WhatsApp</p>
+                                    <p class="text-gray-800 font-medium group-hover:text-brand-700 transition-colors">
+                                        +880 1770 457712</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-brand-600 shadow-sm">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-500">Location</p>
+                                    <p class="text-gray-800 font-medium">Dhaka, Bangladesh</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 mt-10">
+                            <a href="https://linkedin.com/in/shakilahamedriaz" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                                class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-brand-600 hover:border-brand-600 transition-all shadow-sm">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/shakilahamedriaz" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub"
+                                class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-gray-900 border-gray-200 hover:border-gray-900 transition-all shadow-sm">
+                                <i class="fab fa-github"></i>
                             </a>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Skills Section -->
-        <section id="skills" class="py-20 px-6 bg-gray-50">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent inline-block">My Skills</h2>
-                    <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto"></div>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-5">
 
-                    <!-- Competitive Programming -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-1">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-1 ">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
-                                <i class="fas fa-trophy text-indigo-600 text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">Competitive Programming</h3>
-                            <div class="space-y-3">
+                    <div class="md:col-span-3">
+                        <form class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
+                            onsubmit="event.preventDefault(); alert('Form functionality would be implemented with backend logic.');">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                                 <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Algorithms & DSA</span>
-                                        <span class="text-gray-600">60%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 60%"></div>
-                                    </div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Your Name</label>
+                                    <input type="text" placeholder="John Doe" required
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
                                 </div>
                                 <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Problem Solving</span>
-                                        <span class="text-gray-600">70%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Optimization</span>
-                                        <span class="text-gray-600">70%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
-                                    </div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Your Email</label>
+                                    <input type="email" placeholder="john@example.com" required
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
                                 </div>
                             </div>
-                            <div class="mt-6 pt-4 border-t border-gray-100">
-                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Platforms</h4>
-                                <div class="flex flex-wrap gap-4">
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">Codeforces</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">LeetCode</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">HackerRank</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">AtCoder</span>
-                                </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Subject</label>
+                                <input type="text" placeholder="How can I help you?"
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
                             </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Programming Languages -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-2">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-2">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
-                                <i class="fas fa-laptop-code text-indigo-600 text-2xl"></i>
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                                <textarea placeholder="Tell me about your project..." rows="4" required
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none"></textarea>
                             </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">Programming Languages</h3>
-                            <div class="space-y-3">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">C++ & STL</span>
-                                        <span class="text-gray-600">95%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 95%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">C</span>
-                                        <span class="text-gray-600">85%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 85%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Java</span>
-                                        <span class="text-gray-600">70%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-gray-100">
-                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Specializations</h4>
-                                <div class="flex flex-wrap gap-4">
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">C++ STL</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">OOP</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">Core Java</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Frontend Development -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-4">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-4">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
-                                <i class="fas fa-code text-indigo-600 text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">Frontend Development</h3>
-                            <div class="space-y-3">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">HTML 5/Tailwind CSS</span>
-                                        <span class="text-gray-600">95%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 95%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Vanilla JavaScript</span>
-                                        <span class="text-gray-600">90%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">React</span>
-                                        <span class="text-gray-600">50%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 50%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Backend Development -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-5">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-5">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
-                                <i class="fas fa-server text-indigo-600 text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">Backend Development</h3>
-                            <div class="space-y-3">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Django</span>
-                                        <span class="text-gray-600">5%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 5%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Python</span>
-                                        <span class="text-gray-600">90%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Databases-Mysql</span>
-                                        <span class="text-gray-600">85%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- DS & Algorithms -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-3">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-3">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
-                                <i class="fas fa-project-diagram text-indigo-600 text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">DS & Algorithms</h3>
-                            <div class="space-y-3">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Data Structures</span>
-                                        <span class="text-gray-600">60%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 60%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Algorithms</span>
-                                        <span class="text-gray-600">70%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Rlated Concept</span>
-                                        <span class="text-gray-600">70%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-gray-100">
-                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Advanced Topics</h4>
-                                <div class="flex flex-wrap gap-4">
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">Graph Theory</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">Greedy</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">DP</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">BFS</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">DFS</span>  
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">Linked Lists</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">Stack & Queue</span>
-                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">etc..</span>                                                                   
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Achievement Section -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-7">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-7">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
-                                <i class="fas fa-award text-indigo-600 text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">Achievements</h3>
-                            <ul class="space-y-2 text-gray-600">
-                                <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>Codeforces 400+ Problems (Rating: 1000+)</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>LeetCode (70+ problems)</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>Codechef 120+ Problems (Rating: 1140+)</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>HackerRank (20+ problems)</span>
-                                </li>
-                                    <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>Vjudge (110 problems)</span>
-                                </li>
-                                </li>
-                                    <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>BeeCrowed (175+ problems)</span>
-                                </li>  
-                                </li>
-                                    <li class="flex items-start">
-                                    <i class="fas fa-medal text-indigo-600 mr-2 mt-1"></i>
-                                    <span>LightOJ, Toph, Codingninjas, AtCoder, geeksforgeek etc (150+ problems) </span>
-                                </li>                   
-
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <!-- Other Skills -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 order-6">
-                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2"></div>
-                        <div class="p-8 order-6">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6 ">
-                                <i class="fas fa-tools text-indigo-600 text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-4 text-gray-800">Tools & Others</h3>
-                            <div class="space-y-3">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Git/GitHub</span>
-                                        <span class="text-gray-600">80%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 80%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Docker</span>
-                                        <span class="text-gray-600">10%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 10%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-gray-600">Ai tools GPT, Cursor, Gemani etc  </span>
-                                        <span class="text-gray-600">90%</span>
-                                    </div>
-                                    <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                            <button type="submit"
+                                class="w-full py-4 bg-brand-900 text-white font-bold rounded-xl hover:bg-brand-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2">
+                                Send Message <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-20 px-6">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent inline-block">Featured Projects</h2>
-                    <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto"></div>
-                </div>
-                
-                <!-- Project Filter Buttons -->
-                <div x-data="{ activeTab: 'all' }" class="flex flex-wrap justify-center mb-12 space-x-2 space-y-2 md:space-y-0">
-                    <button @click="activeTab = 'all'" :class="{ 'bg-indigo-600 text-white': activeTab === 'all', 'bg-gray-200 text-gray-700': activeTab !== 'all' }" class="px-6 py-2 rounded-full transition duration-300 ease-in-out">
-                        All
-                    </button>
-                    <button @click="activeTab = 'web'" :class="{ 'bg-indigo-600 text-white': activeTab === 'web', 'bg-gray-200 text-gray-700': activeTab !== 'web' }" class="px-6 py-2 rounded-full transition duration-300 ease-in-out">
-                        Web Apps
-                    </button>
-                    <button @click="activeTab = 'mobile'" :class="{ 'bg-indigo-600 text-white': activeTab === 'mobile', 'bg-gray-200 text-gray-700': activeTab !== 'mobile' }" class="px-6 py-2 rounded-full transition duration-300 ease-in-out">
-                        Mobile Apps
-                    </button>
-                    <button @click="activeTab = 'others'" :class="{ 'bg-indigo-600 text-white': activeTab === 'others', 'bg-gray-200 text-gray-700': activeTab !== 'others' }" class="px-6 py-2 rounded-full transition duration-300 ease-in-out">
-                        Others
-                    </button>
-                </div>
-                
-                <!-- Projects Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Project Card 1 -->
-                    <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
-                        <div class="relative overflow-hidden">
-                            <img src="/img/diu-MedicalHub.jpg" alt="Project 1" class="w-full h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                                <div>
-                                    <h3 class="text-xl font-bold text-white mb-2">Diu MedicalHub Assistant</h3>
-                                    <p class="text-gray-300 mb-4">AI-Powered Medical Assistance for University Healthcare Services.</p>
-                                    <div class="flex space-x-2">
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Python</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Phidata</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">llama-3.3-70b-versatile</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Groq Api</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2 text-gray-800 group-hover:text-indigo-600 transition duration-300">Diu MedicalHub Assistant</h3>
-                            <p class="text-gray-600 mb-4">AI-Powered Medical Assistance for University Healthcare Services.</p>
-                            <div class="flex justify-between items-center">
-                                <div class="flex space-x-2">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                                <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300 font-medium">View Details</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project Card 2 -->
-                    <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
-                        <div class="relative overflow-hidden">
-                            <div class="flex justify-between">
-                                 <img src="/img/taskify-clean.jpg" alt="Project 6" class="w-full-cover h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                                 <img src="/img/taskify-clean.jpg" alt="Project 6" class="w-full-cover h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                            </div>
-                           
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                                <div>
-                                    <h3 class="text-xl font-bold text-white mb-2">Taskify</h3>
-                                    <p class="text-gray-300 mb-4">A Minimal Task Manager App Built with Vanilla JavaScript & Tailwind CSS</p>
-                                    <div class="flex space-x-2">
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">JavaScript</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">API Integration</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Responsive Design</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2 text-gray-800 group-hover:text-indigo-600 transition duration-300">Taskify</h3>
-                            <p class="text-gray-600 mb-4">A Minimal Task Manager App Built with Vanilla JavaScript & Tailwind CSS.</p>
-                            <div class="flex justify-between items-center">
-                                <div class="flex space-x-2">
-                                    <a href="https://github.com/shakilahamedriaz/TaskiFy" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                    <a href="https://github.com/shakilahamedriaz/TaskiFy" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                                <a href="https://github.com/shakilahamedriaz/TaskiFy" class="text-indigo-600 hover:text-indigo-800 transition duration-300 font-medium">View Details</a>
-                            </div>
-                        </div>
-                    </div>                    
-                    
-                    <!-- Project Card 3 -->
-                    <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
-                        <div class="relative overflow-hidden">
-                            <img src="/img/book store interface.jpg" alt="Project 2" class="w-full h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                                <div>
-                                    <h3 class="text-xl font-bold text-white mb-2">Book-Store-Management-System</h3>
-                                    <p class="text-gray-300 mb-4">OOP-Based Book Store Management System - A Mini Project in Python.</p>
-                                    <div class="flex space-x-2">
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Python</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">OOP</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">JSON</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2 text-gray-800 group-hover:text-indigo-600 transition duration-300">Book-Store-Management-System</h3>
-                            <p class="text-gray-600 mb-4">OOP-Based Book Store Management System - A Mini Project in Python.</p>
-                            <div class="flex justify-between items-center">
-                                <div class="flex space-x-2">
-                                    <a href="https://github.com/shakilahamedriaz/Book-Store-Management-System" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                    <a href="https://github.com/shakilahamedriaz/Book-Store-Management-System" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                                <a href="https://github.com/shakilahamedriaz/Book-Store-Management-System" class="text-indigo-600 hover:text-indigo-800 transition duration-300 font-medium">View Details</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 4 -->
-                    <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
-                        <div class="relative overflow-hidden">
-                            <img src="/img/store cart interface.jpeg" alt="Project 3" class="w-full h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                                <div>
-                                    <h3 class="text-xl font-bold text-white mb-2">Shopping Cart System in Python (OOP-Based)</h3>
-                                    <p class="text-gray-300 mb-4">OOP-Based Shopping Cart System - A Mini Project in Python.</p>
-                                    <div class="flex space-x-2">
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">OOP</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Core-Python</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">CLI-based</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2 text-gray-800 group-hover:text-indigo-600 transition duration-300">Shopping Cart System in Python (OOP-Based)</h3>
-                            <p class="text-gray-600 mb-4">OOP-Based Shopping Cart System - A Mini Project in Python.</p>
-                            <div class="flex justify-between items-center">
-                                <div class="flex space-x-2">
-                                    <a href="https://github.com/shakilahamedriaz/Store-Cart-System" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                    <a href="https://github.com/shakilahamedriaz/Store-Cart-System" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                                <a href="https://github.com/shakilahamedriaz/Store-Cart-System" class="text-indigo-600 hover:text-indigo-800 transition duration-300 font-medium">View Details</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 5 -->
-                    <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
-                        <div class="relative overflow-hidden">
-                            <img src="https://picsum.photos/600/400?random=4" alt="Project 4" class="w-full h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                                <div>
-                                    <h3 class="text-xl font-bold text-white mb-2">AI Chat Assistant</h3>
-                                    <p class="text-gray-300 mb-4">Smart chatbot platform with natural language processing abilities.</p>
-                                    <div class="flex space-x-2">
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Python</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">Phidata</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">llama-3.3</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2 text-gray-800 group-hover:text-indigo-600 transition duration-300">AI Chat Assistant (ongoing prject)</h3>
-                            <p class="text-gray-600 mb-4">Smart chatbot platform with natural language processing abilities.</p>
-                            <div class="flex justify-between items-center">
-                                <div class="flex space-x-2">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                                <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300 font-medium">View Details</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 6 -->
-                    <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
-                        <div class="relative overflow-hidden">
-                            <img src="https://picsum.photos/600/400?random=5" alt="Project 5" class="w-full h-60 object-cover transform transition duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                                <div>
-                                    <h3 class="text-xl font-bold text-white mb-2">Finance Management Tool</h3>
-                                    <p class="text-gray-300 mb-4">Personal finance tracker with budget planning features.</p>
-                                    <div class="flex space-x-2">
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">x</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">y</span>
-                                        <span class="px-2 py-1 bg-indigo-600/80 text-white text-xs rounded">z</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2 text-gray-800 group-hover:text-indigo-600 transition duration-300">Finance Management Tool (ongoing project)</h3>
-                            <p class="text-gray-600 mb-4">Personal finance tracker with budget planning features.</p>
-                            <div class="flex justify-between items-center">
-                                <div class="flex space-x-2">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                                <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-300 font-medium">View Details</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    
-                </section>  
-    </main>         
- 
-
-
-            <!-- Contact Section -->
-        <section id="contact" class="py-24 px-6 bg-gradient-to-br from-indigo-600 to-purple-700 text-white relative overflow-hidden">
-            <!-- Background decorative elements -->
-            <div class="absolute top-0 left-0 w-full h-full">
-                <div class="absolute top-10 left-10 w-32 h-32 bg-white opacity-10 rounded-full"></div>
-                <div class="absolute bottom-10 right-10 w-48 h-48 bg-purple-400 opacity-10 rounded-full"></div>
-                <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-indigo-300 opacity-10 rounded-full"></div>
-            </div>
-
-            <div class="max-w-5xl mx-auto relative z-10">
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl font-bold mb-2">Let's Connect</h2>
-                    <div class="h-1 w-20 bg-purple-300 mx-auto mb-6"></div>
-                    <p class="text-lg text-indigo-100 max-w-2xl mx-auto">I'm always open to new opportunities and collaborations. Feel free to reach out through any of these platforms!</p>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-                    <!-- Contact Info Cards -->
-                    <div class="flex items-center p-4 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm transform transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                        <div class="p-3 bg-purple-500 bg-opacity-50 rounded-full mr-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-purple-500 transition duration-300 font-sm">Email</h3>
-                            <p class="text-purple-500 hover:text-purple-600 transition duration-300 font-sm">riaz35-995@diu.edu.bd</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center p-4 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm transform transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                        <div class="p-3 bg-purple-500 bg-opacity-50 rounded-full mr-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-purple-500 transition duration-300 font-sm">Location</h3>
-                            <p class="text-purple-500 hover:text-purple-600 transition duration-300 font-sm">Ashuliya, Dhaka, Bangladesh</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Social Media Links -->
-                <div class="mt-16 ">
-                    <h3 class="text-xl font-semibold mb-8 text-center">Find Me On</h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 max-w-3xl mx-auto ">
-                        <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/shakilahamedriaz/" target="_blank" 
-                        class="flex flex-col items-center p-4 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm border border-white border-opacity-20 
-                                hover:bg-gradient-to-br hover:from-indigo-400 hover:to-purple-500 hover:shadow-lg transition-all duration-300 group">
-                            <div class="p-3 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full mb-3 group-hover:bg-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white group-hover:text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-medium text-indigo-100 group-hover:text-white">LinkedIn</span>
-                        </a>
-                        
-                        <!-- GitHub -->
-                        <a href="https://github.com/shakilahamedriaz" target="_blank" 
-                        class="flex flex-col items-center p-4 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm border border-white border-opacity-20 
-                                hover:bg-gradient-to-br hover:from-indigo-400 hover:to-purple-500 hover:shadow-lg transition-all duration-300 group">
-                            <div class="p-3 bg-gradient-to-br from-gray-700 to-gray-900 rounded-full mb-3 group-hover:bg-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white group-hover:text-gray-800" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-medium text-indigo-100 group-hover:text-white">GitHub</span>
-                        </a>
-                        
-                        <!-- Twitter -->
-                        <a href="https://x.com/ShakilAhamedria" target="_blank" 
-                        class="flex flex-col items-center p-4 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm border border-white border-opacity-20 
-                                hover:bg-gradient-to-br hover:from-indigo-400 hover:to-purple-500 hover:shadow-lg transition-all duration-300 group">
-                            <div class="p-3 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full mb-3 group-hover:bg-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white group-hover:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-medium text-indigo-100 group-hover:text-white">Twitter</span>
-                        </a>
-                        
-                        <!-- WhatsApp -->
-                        <a href="https://wa.me/+8801770457712" target="_blank" 
-                        class="flex flex-col items-center p-4 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm border border-white border-opacity-20 
-                                hover:bg-gradient-to-br hover:from-indigo-400 hover:to-purple-500 hover:shadow-lg transition-all duration-300 group">
-                            <div class="p-3 bg-gradient-to-br from-green-400 to-green-600 rounded-full mb-3 group-hover:bg-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white group-hover:text-green-500" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-medium text-indigo-100 group-hover:text-white">WhatsApp</span>
-                        </a>
-                        
-                        <!-- Facebook -->
-                         
-                        <a href="https://www.facebook.com/shakilahamedriazfb/" target="_blank" 
-                        class="flex flex-col items-center p-4 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm border border-white border-opacity-20 
-                                hover:bg-gradient-to-br hover:from-indigo-400 hover:to-purple-500 hover:shadow-lg transition-all duration-300 group">
-                            <div class="p-3 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full mb-3 group-hover:bg-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white group-hover:text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-medium text-indigo-100 group-hover:text-white">Facebook</span>
-                        </a>
-
-                        <!-- Instagram -->
-
-                        <!-- <a href="https://www.instagram.com/shakilahamedriaz/" target="_blank" 
-                        class="flex flex-col items-center p-4 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm border border-white border-opacity-20 
-                                hover:bg-gradient-to-br hover:from-pink-500 hover:to-purple-600 hover:shadow-lg transition-all duration-300 group">
-                            <div class="p-3 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full mb-3 group-hover:bg-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white group-hover:text-pink-600" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-medium text-indigo-100 group-hover:text-white">Instagram</span>
-                        </a>   -->
-                           
-                    </div>
-                </div>
-                
-                <!-- Call to Action -->
-                <div class="mt-16 text-center">
-                    <a href="mailto:riaz35-995@diu.edu.bd" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-medium rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
-                        Send Email
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!--copyright-->
-                <div class="mt-16 pt-8 border-t border-white border-opacity-20 text-center">
-                    <p class="text-sm font-light text-indigo-100 tracking-wide">
-                        &copy;Copyright 2025 <span class="font-medium">Shakil Ahamed Riaz</span>. All rights reserved.
-                    </p>
-                </div>
+        </div>
     </section>
 
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter text-white mb-4 md:mb-0">SAR<span
+                    class="text-brand-500">.</span></div>
+            <p class="text-gray-400 text-sm">&copy; 2026 Shakil Ahamed Riaz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
 </body>
+
 </html>
