@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap');
 
 html {
     scroll-behavior: smooth;
@@ -7,8 +7,8 @@ html {
 body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #fafafa;
-    color: #1f2937;
+    background-color: #ffffff;
+    color: #262626;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
 }
@@ -18,51 +18,49 @@ h2,
 h3,
 h4,
 h5,
-h6 {
-    font-family: 'Poppins', sans-serif;
+h6,
+.font-serif {
+    font-family: 'Lora', Georgia, serif;
 }
 
-/* Animations Reveal */
+/* Subtle, restrained reveal — fade only, no motion overshoot */
 .section-reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transition: opacity 0.7s ease-out;
 }
 
 .section-reveal.active {
     opacity: 1;
-    transform: translateY(0);
 }
 
-/* Custom minimal scrollbar */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
+    background: #d4d4d4;
+    border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: #a3a3a3;
 }
 
-/* Base link styles */
 a {
-    transition: color 0.3s ease, background-color 0.3s ease;
+    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
-/* Mobile Navbar Overrides */
+/* Mobile Navbar */
 #mobile-menu {
     max-height: 0;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: max-height 0.4s ease, opacity 0.3s ease;
 }
 
 #mobile-menu.active {
@@ -71,25 +69,6 @@ a {
     pointer-events: auto;
 }
 
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-.animate-float {
-    animation: float 3s ease-in-out infinite;
-}
-
 #navbar.scrolled {
-    background-color: rgba(255, 255, 255, 0.95);
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
 }
