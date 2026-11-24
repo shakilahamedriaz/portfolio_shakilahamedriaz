@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shakil Ahamed Riaz — AI Engineer — Resume</title>
+<meta name="author" content="Shakil Ahamed Riaz">
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+
+  @page { size: A4; margin: 12mm 16mm 10mm; }
+
+  :root {
+    --ink: #111315;
+    --body: #2b2f33;
+    --muted: #6b7178;
+    --rule: #dcdfe3;
+    --accent: #2743a6;
+    --gutter: 26mm;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 8.7pt;
+    line-height: 1.43;
+    color: var(--body);
+    font-feature-settings: "calt" 0, "liga" 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a.l { border-bottom: 0.5pt solid #b3b9c0; }
+  strong, b { font-weight: 600; color: var(--ink); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ── Header ─────────────────────────────── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 4.4mm;
+  }
+  h1 {
+    font-size: 25pt;
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .role {
+    margin-top: 2.2mm;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .contact {
+    margin-top: 3.6mm;
+    font-size: 8.3pt;
+    color: var(--muted);
+  }
+  .contact a { color: var(--body); }
+  .contact .sep { margin: 0 1.7mm; color: #b9bec4; }
+  .photo {
+    width: 23mm;
+    height: 23mm;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.04);
+  }
+
+  /* ── Sections ───────────────────────────── */
+  section {
+    display: grid;
+    grid-template-columns: var(--gutter) 1fr;
+    border-top: 0.6pt solid var(--rule);
+    padding: 3.1mm 0 3.4mm;
+  }
+  h2 {
+    font-size: 6.9pt;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-top: 0.55mm;
+    padding-right: 4mm;
+  }
+
+  .item { break-inside: avoid; }
+  .item + .item { margin-top: 2.3mm; }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5mm;
+  }
+  h3 {
+    font-size: 9.3pt;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.006em;
+  }
+  h3 .at { font-weight: 400; color: var(--muted); }
+  h3 .tag { font-weight: 400; color: var(--body); }
+  .date {
+    flex: none;
+    font-size: 8.1pt;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .meta { font-size: 8.1pt; color: var(--muted); margin-top: 0.3mm; }
+
+  ul { list-style: none; margin-top: 1mm; }
+  li { padding-left: 3.6mm; text-indent: -3.6mm; }
+  li + li { margin-top: 0.6mm; }
+  li::before {
+    content: "–";
+    display: inline-block;
+    width: 3.6mm;
+    text-indent: 0;
+    color: #9aa0a7;
+  }
+
+  p.desc { margin-top: 0.5mm; }
+  .tech {
+    margin-top: 0.5mm;
+    font-size: 7.9pt;
+    color: var(--muted);
+    letter-spacing: 0.005em;
+  }
+
+  /* Skills */
+  .skills {
+    display: grid;
+    grid-template-columns: 26mm 1fr;
+    row-gap: 0.9mm;
+  }
+  .skills dt { font-weight: 600; color: var(--ink); }
+
+  /* Certifications */
+  .rows .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5mm;
+    break-inside: avoid;
+  }
+  .rows .row + .row { margin-top: 0.7mm; }
+  .rows .row span:first-child { color: var(--ink); font-weight: 500; }
+
+  /* Footer blocks */
+  .verify {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8mm;
+  }
+  .verify p { color: var(--body); }
+  .verify img { width: 15.5mm; height: 15.5mm; flex: none; }
+
+  .page-break { break-before: page; border-top: none; padding-top: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Shakil Ahamed Riaz</h1>
+    <div class="role">AI Engineer</div>
+    <div class="contact">
+      <a href="tel:+8801970457706">+880 1970 457706</a><span class="sep">/</span><a href="mailto:info.shakilahamedriaz@gmail.com">info.shakilahamedriaz@gmail.com</a><span class="sep">/</span><a href="https://linkedin.com/in/shakilahamedriaz/">linkedin.com/in/shakilahamedriaz</a><br>
+      <a href="https://github.com/shakilahamedriaz/">github.com/shakilahamedriaz</a><span class="sep">/</span><a href="https://shakilahamedriaz.swe.bd/">shakilahamedriaz.swe.bd</a><span class="sep">/</span>Dhaka, Bangladesh
+    </div>
+  </div>
+  <a href="https://shakilahamedriaz.swe.bd/"><img class="photo" src="photo.png" alt="Shakil Ahamed Riaz"></a>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>AI Engineer building production-grade Generative AI, agentic, and RAG systems with LangChain, LangGraph, MCP, and modern LLMs. Published researcher with <strong>1,000+</strong> competitive programming problems solved, pairing strong software engineering with applied AI to ship scalable, reliable products.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, C/C++, JavaScript, SQL</dd>
+    <dt>GenAI &amp; LLMs</dt><dd>LangChain, LangGraph, LangSmith, AI Suite, RAG, Agentic AI, Multi-Agent Systems, Prompt Engineering, LLM Fine-Tuning, Hugging Face Transformers, OpenAI API</dd>
+    <dt>ML &amp; NLP</dt><dd>PyTorch, Scikit-learn, NumPy, Pandas, Deep Learning, NLP, Vector Embeddings</dd>
+    <dt>Backend &amp; Web</dt><dd>FastAPI, Django, Django REST Framework, React.js, REST APIs, JWT Auth</dd>
+    <dt>Databases</dt><dd>PostgreSQL, MySQL, SQLite, Pinecone, ChromaDB</dd>
+    <dt>Cloud &amp; DevOps</dt><dd>Google Cloud Platform, Docker, Git, GitHub, CI/CD</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div>
+    <div class="item">
+      <div class="head">
+        <h3>AI Engineer <span class="at">· <a class="l" href="https://codixel.tech/">Codixel</a></span></h3>
+        <span class="date">Jan 2026 – Present</span>
+      </div>
+      <div class="meta">Dhaka, Bangladesh · On-site · Full-time</div>
+      <ul>
+        <li>Architect agentic AI systems with LangGraph, LangChain, and MCP, powering <strong>15+</strong> multi-step LLM workflows with automated tool use.</li>
+        <li>Build production Generative AI applications on RAG pipelines and vector databases, serving <strong>5,000+ requests/day</strong> at <strong>92%</strong> retrieval accuracy, with LangSmith for evaluation and observability.</li>
+        <li>Cut response latency by <strong>35%</strong> and inference cost by <strong>25%</strong> by optimizing model selection and inference across AI features in collaboration with cross-functional teams.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="head">
+        <h3>AI Engineer Trainee <span class="at">· <a class="l" href="https://codixel.tech/">Codixel</a></span></h3>
+        <span class="date">Oct 2025 – Jan 2026</span>
+      </div>
+      <ul>
+        <li>Completed training in ML, deep learning, and AI engineering; delivered 2 hands-on NLP/LLM projects and earned promotion to AI Engineer <strong>within four months</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="head">
+        <h3>Research Assistant <span class="at">· <a class="l" href="https://dslab.daffodilvarsity.edu.bd/">Data Science Lab, DIU</a></span></h3>
+        <span class="date">Apr 2025 – Present</span>
+      </div>
+      <ul>
+        <li>Conduct applied research in NLP, Generative AI, and ML; co-authored two research papers (one accepted in Springer Nature LNNS, one under review) achieving <strong>97%</strong> model accuracy.</li>
+        <li>Mentor <strong>30+</strong> students in Python, research methodology, and ML experimentation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div>
+    <div class="item">
+      <h3>FluentBD AI <span class="tag">— Real-time voice agent for spoken-English practice</span></h3>
+      <p class="desc">Cascaded STT → LLM → TTS voice agent (Deepgram Nova-3, Gemini 2.5 Flash, Kokoro-82M) over LiveKit and Pipecat, with RAG-based contextual feedback and an animated avatar.</p>
+      <div class="tech">Python · LiveKit · Pipecat · RAG</div>
+    </div>
+    <div class="item">
+      <h3>AI Performative <span class="tag">— SEO product description generator at scale</span></h3>
+      <p class="desc">Generative AI engine producing SEO-optimized descriptions and structured data (JSON-LD) for <strong>10,000+</strong> products, with rate limiting and quality validation.</p>
+      <div class="tech">Python · FastAPI · LangChain · LangGraph</div>
+    </div>
+    <div class="item">
+      <h3>LeadForge <span class="tag">— AI sales and lead generation chatbot</span></h3>
+      <p class="desc">B2B lead-qualification chatbot with intent detection, dynamic prompts, and CRM-ready data capture.</p>
+      <div class="tech">LangChain · FastAPI</div>
+    </div>
+    <div class="item">
+      <h3><a class="l" href="https://github.com/shakilahamedriaz/E-Commerce-Application">GreenCart</a> <span class="tag">— Carbon-aware online marketplace</span></h3>
+      <p class="desc">Full-stack AI e-commerce platform with carbon tracking, AI recommendations, and admin analytics.</p>
+      <div class="tech">Django · React · LangChain · Pinecone</div>
+    </div>
+    <div class="item">
+      <h3><a class="l" href="https://github.com/shakilahamedriaz/AiDriven-JobPortal">AIpply</a> <span class="tag">— AI mock interview and recruitment platform</span></h3>
+      <p class="desc">Mock-interview platform with real-time voice (STT/TTS) and role-specific questioning.</p>
+      <div class="tech">Django · LLaMA-4</div>
+    </div>
+  </div>
+</section>
+
+<section class="page-break">
+  <h2>Publications</h2>
+  <div>
+    <div class="item">
+      <div class="head">
+        <h3><a class="l" href="https://drive.google.com/drive/folders/1z2o_L_aOUHBE2roOQtFSjGMh5K5JNpd2">Protecting User Privacy in Mental Health NLP through Contextual LLMs</a></h3>
+        <span class="date">Accepted, 2025</span>
+      </div>
+      <div class="meta">Arman, M.S.; <strong>Riaz, S.A.</strong>; Asaduzzaman, M.; Bhuiyan, T. · TEHI 2025, Springer Nature LNNS</div>
+      <p class="desc">Privacy-preserving NLP framework combining LSTM and LLMs with differential privacy; <strong>93.36%</strong> accuracy.</p>
+    </div>
+    <div class="item">
+      <div class="head">
+        <h3><a class="l" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875405">An Interpretable ML Framework for Predicting Structural Heart Disease from ECG Using LLM-Powered Insights</a></h3>
+        <span class="date">Under review</span>
+      </div>
+      <div class="meta"><strong>Riaz, S.A.</strong>; Hasan, F.; Khalid, S.R.; Arman, M.S. · Submitted to <em>Informatics in Medicine Unlocked</em></div>
+      <p class="desc">Explainable ML framework augmented with LLM-powered clinical insights for cardiac decision support.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="head">
+      <h3>B.Sc. in Software Engineering, Major in Data Science</h3>
+      <span class="date">Jan 2022 – Dec 2025</span>
+    </div>
+    <div class="meta"><a class="l" href="https://daffodilvarsity.edu.bd/">Daffodil International University</a> · CGPA 3.46 / 4.00</div>
+    <p class="desc"><a class="l" href="https://drive.google.com/drive/folders/1-uX8miwz2G11GZujaUe4fgtW5XQBnGOz">Thesis</a>: Hybrid ML &amp; Generative AI Approach for Carbon Footprint Forecasting &amp; Sustainable Policy Recommendations</p>
+  </div>
+</section>
+
+<section>
+  <h2>Problem Solving</h2>
+  <ul style="margin-top:0">
+    <li><strong>1,000+ problems solved</strong> across <a class="l" href="https://leetcode.com/shakilahamedriaz">LeetCode</a> (150+), <a class="l" href="https://codeforces.com/profile/sh4ki1">Codeforces</a> (200+), <a class="l" href="https://judge.beecrowd.com/en/profile/622273">Beecrowd</a> (Top 1%), <a class="l" href="https://vjudge.net/user/shakilahamed221">vJudge</a> (110+), and CodeChef (120+).</li>
+    <li><strong><a class="l" href="https://icpc.global/ICPCID/YJQPNNLHR1WI">ICPC</a> participant</strong> — team-based algorithmic problem solving under time constraints, applying advanced data structures and algorithms.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Leadership</h2>
+  <ul style="margin-top:0">
+    <li><strong>Deputy, ACM Chapter · DIU SE Club</strong> — Co-organized 7+ contests and workshops for 150+ participants, driving <strong>35%</strong> growth in active membership.</li>
+    <li><strong>Programming Contest Organizer · DIU SE Club</strong> — Managed logistics for 5 intra-university contests (300+ participants on average); contributed 10+ problems and judged.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <div class="rows">
+    <div class="row"><span><a class="l" href="https://verify.skilljar.com/c/khvgax56i4em">Claude Code 101</a></span><span class="date">Anthropic · Jun 2026</span></div>
+    <div class="row"><span><a class="l" href="https://www.coursera.org/account/accomplishments/verify/SM0D37LCIKSQ">Generative AI Architecture and Application Development</a></span><span class="date">Coursera · Aug 2025</span></div>
+    <div class="row"><span><a class="l" href="https://www.credly.com/badges/fe550c41-05b6-4319-b19d-33b8775bea63/public_url">AWS Academy Machine Learning for Natural Language Processing</a></span><span class="date">AWS Academy · Aug 2025</span></div>
+    <div class="row"><span><a class="l" href="https://www.credly.com/badges/bf95711f-c8d0-4d94-ab86-f2512451ae4e/print">AWS Academy Machine Learning Foundations</a></span><span class="date">AWS Academy · Jul 2025</span></div>
+    <div class="row"><span><a class="l" href="https://verify.certs365.io/?=cc39b52b2026">AI+ Prompt Engineer Level 1</a></span><span class="date">Microsoft · Jun 2025</span></div>
+    <div class="row"><span><a class="l" href="https://ostad.app/share/certificate/c36133-shakil-ahamed-riaz">Full Stack Web Development with Python, Django &amp; React</a></span><span class="date">Ostad</span></div>
+    <div class="row"><span><a class="l" href="https://www.udemy.com/certificate/UC-5d8d1fce-ab23-425e-a466-53c58cb1cfa7/">Master Git and GitHub – Beginner to Expert</a></span><span class="date">Udemy · May 2025</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Reference</h2>
+  <div class="item">
+    <h3><a class="l" href="https://www.linkedin.com/in/mdrajibmia101/">Md Rajib Mia</a></h3>
+    <div class="meta">PhD Student in Artificial Intelligence, Boise State University, USA</div>
+    <div class="meta">Former Faculty, Daffodil International University · <a href="mailto:rajib.swe@diu.edu.bd">rajib.swe@diu.edu.bd</a></div>
+  </div>
+</section>
+
+<section>
+  <h2>Verification</h2>
+  <div class="verify item">
+    <p>I certify that all information in this document is accurate and subject to verification upon request. Scan the QR code for supporting documents.</p>
+    <a href="https://drive.google.com/drive/folders/1Pn-HTQlFD_gSf6ZRaq7cyDwjplfydLNh?usp=sharing"><img src="qr.png" alt="QR code linking to supporting documents"></a>
+  </div>
+</section>
+
+</body>
+</html>
