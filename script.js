@@ -1,10 +1,9 @@
 (() => {
     const root = document.documentElement;
 
-    // 1. Theme toggle — follows the system until the visitor picks one
+    // 1. Theme toggle — light by default; remembers the visitor's choice
     const toggle = document.querySelector('.theme-toggle');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    const currentTheme = () => root.dataset.theme || 'light';
 
     if (toggle) {
         toggle.addEventListener('click', () => {

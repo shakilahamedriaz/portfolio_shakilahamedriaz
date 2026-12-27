@@ -23,21 +23,6 @@
     color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-        --bg: #0b0c0e;
-        --surface: #15171a;
-        --ink: #f1f1ef;
-        --body: #b9bcc1;
-        --muted: #858a91;
-        --faint: #5b6067;
-        --rule: #212327;
-        --accent: #9db0ff;
-        --header-bg: rgba(11, 12, 14, 0.8);
-        color-scheme: dark;
-    }
-}
-
 :root[data-theme='dark'] {
     --bg: #0b0c0e;
     --surface: #15171a;
@@ -242,16 +227,6 @@ a:hover .arrow {
 
 :root[data-theme='dark'] .theme-toggle .moon {
     display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) .theme-toggle .sun {
-        display: none;
-    }
-
-    :root:not([data-theme='light']) .theme-toggle .moon {
-        display: block;
-    }
 }
 
 /* ── Buttons ──────────────────────────────── */
