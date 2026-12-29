@@ -291,19 +291,13 @@ h1 {
     font-weight: 500;
 }
 
-.avatar {
+.portrait {
     flex: none;
-    width: clamp(84px, 13vw, 136px);
+    margin-top: 49px; /* level with the top of the name */
+    width: clamp(170px, 24vw, 270px);
     height: auto;
     aspect-ratio: 1;
-    border-radius: 50%;
     object-fit: cover;
-    filter: grayscale(1) contrast(1.05);
-    transition: filter 0.5s ease;
-}
-
-.avatar:hover {
-    filter: none;
 }
 
 .hero-cta {
@@ -594,10 +588,6 @@ dd {
         transform: none;
         transition: none;
     }
-
-    .avatar {
-        transition: none;
-    }
 }
 
 /* ── Responsive ───────────────────────────── */
@@ -628,6 +618,11 @@ dd {
     .hero-top {
         flex-direction: column-reverse;
         gap: 28px;
+    }
+
+    .portrait {
+        margin-top: 0;
+        width: 200px;
     }
 
     .entry-head {
