@@ -1,7 +1,7 @@
 (() => {
     const root = document.documentElement;
 
-    // 1. Theme toggle — light by default; remembers the visitor's choice
+    // 1. Theme toggle: light by default; remembers the visitor's choice
     const toggle = document.querySelector('.theme-toggle');
     const currentTheme = () => root.dataset.theme || 'light';
 
@@ -11,7 +11,7 @@
             root.dataset.theme = next;
             try {
                 localStorage.setItem('theme', next);
-            } catch (e) { /* storage unavailable — theme still applies for this visit */ }
+            } catch (e) { /* storage unavailable, theme still applies for this visit */ }
         });
     }
 
