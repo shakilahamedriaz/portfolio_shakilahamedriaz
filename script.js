@@ -38,7 +38,7 @@
     }, { threshold: 0.08 });
     reveals.forEach((el) => revealObserver.observe(el));
 
-    // 4. Highlight the nav link of the section being read
+    // 4. Highlight the nav link of the section being read (none on the hero)
     const navLinks = new Map();
     document.querySelectorAll('.nav a[href^="#"]').forEach((a) => {
         navLinks.set(a.getAttribute('href').slice(1), a);
@@ -53,5 +53,5 @@
         });
     }, { rootMargin: '-40% 0px -55% 0px' });
 
-    document.querySelectorAll('main > section[id]').forEach((s) => navObserver.observe(s));
+    document.querySelectorAll('main > section').forEach((s) => navObserver.observe(s));
 })();

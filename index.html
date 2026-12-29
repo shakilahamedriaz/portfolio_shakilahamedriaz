@@ -29,6 +29,14 @@
                 var saved = localStorage.getItem('theme');
                 if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
             } catch (e) { }
+            // Play the intro once per session, unless reduced motion or a section link is used
+            try {
+                if (!location.hash && !sessionStorage.getItem('intro') &&
+                    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    sessionStorage.setItem('intro', '1');
+                    root.classList.add('intro');
+                }
+            } catch (e) { }
         })();
     </script>
 
@@ -506,6 +514,7 @@
         </div>
     </footer>
 
+    <script src="intro.js"></script>
     <script src="script.js"></script>
 </body>
 
