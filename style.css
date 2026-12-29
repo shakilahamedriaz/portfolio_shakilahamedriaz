@@ -561,27 +561,6 @@ dd {
 
 /* ── Intro (see intro.js) ─────────────────── */
 
-/* Covers the page until the canvas draws; clears itself if the script never runs */
-.intro body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #f4f2ed;
-    pointer-events: none;
-    animation: intro-clear 0s 4s forwards;
-}
-
-.intro[data-theme='dark'] body::before {
-    background: #18191c;
-}
-
-@keyframes intro-clear {
-    to {
-        visibility: hidden;
-    }
-}
-
 .intro-canvas {
     position: fixed;
     inset: 0;
